@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Company’s Story — FileSure Filing Intelligence</title>
+  <meta name="description" content="Turn raw MCA-style company filings JSON into a clear 60-second story with normalized financials, interactive charts, and a forensic data-quality audit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">FS</span>
+        <span class="brand-text">
+          <span class="brand-name">FileSure</span>
+          <span class="brand-sub">Company Story · Filing Intelligence</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <div class="seg" role="group" aria-label="Interpretation mode">
+          <button id="btnAsFiled" class="active" type="button">As Filed</button>
+          <button id="btnAdjusted" type="button" title="Compare FY 2023–24 interpreted as crores instead of lakhs">Adjusted*</button>
+        </div>
+        <div class="seg" role="group" aria-label="Display currency unit">
+          <button id="btnLakhs" class="active" type="button">₹ Lakhs</button>
+          <button id="btnCrores" type="button">₹ Crores</button>
+        </div>
+        <button id="btnToggleTester" class="btn" type="button">Test Custom JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section id="testerPanel" class="tester-panel hidden" aria-label="Custom JSON and edge-case tester">
+      <div class="card-header" style="margin-bottom:4px;">
+        <div>
+          <h2 class="card-title">Load or Test Filings JSON</h2>
+          <p class="card-desc">Paste any MCA-style JSON, upload a <code>.json</code> file, or run one-click edge-case tests.</p>
+        </div>
+        <button id="btnCloseTester" class="btn" type="button">Close</button>
+      </div>
+      <div class="tester-presets">
+        <button class="btn" data-preset="sample" type="button">Tarangini Sample (19)</button>
+        <button class="btn" data-preset="empty" type="button">Empty Input</button>
+        <button class="btn" data-preset="empty_filings" type="button">Empty Filings []</button>
+        <button class="btn" data-preset="invalid" type="button">Corrupt JSON</button>
+        <button class="btn" data-preset="long" type="button">Long Dataset (500 rows)</button>
+      </div>
+      <textarea id="jsonInput" class="tester-textarea" placeholder='Paste { "company": "...", "filings": [ ... ] } here'></textarea>
+      <div class="tester-actions">
+        <label class="btn" style="cursor:pointer;">
+          Upload .json file
+          <input id="fileInput" type="file" accept=".json,application/json" hidden />
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnAnalyze" class="btn btn-primary" type="button">Analyze Filings</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="appRoot"></div>
+  </main>
+
+  <footer class="footer">
+    Built for the <strong>FileSure AI Builder Intern</strong> project (“A company’s story”). All figures in the sample dataset are fictional. Raw MCA records are never silently overwritten.
+  </footer>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="rawDrawer" class="drawer" aria-hidden="true" aria-label="Raw JSON record inspector">
+    <div class="drawer-head">
+      <h3 id="drawerTitle">Raw Filing Inspector</h3>
+      <button id="drawerClose" class="btn" type="button">Close</button>
+    </div>
+    <div class="drawer-body">
+      <p id="drawerMeta" style="font-size:13px;color:var(--text-muted);margin-top:0;"></p>
+      <pre id="drawerJson" class="json-view"></pre>
+    </div>
+  </aside>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
